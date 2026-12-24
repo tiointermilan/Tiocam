@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -115,10 +115,30 @@ jobs:
             gradle :app:testDebugUnitTest :app:assembleDebug --no-daemon --stacktrace
           fi
 
+      - name: Prepare tiocam.apk
+        shell: bash
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk tiocam.apk
+          ls -lh tiocam.apk
+
       - name: Upload tiocam APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: tiocam-debug-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: tiocam.apk
           if-no-files-found: error
           retention-days: 30
+
+      - name: Publish tiocam.apk to GitHub Releases
+        if: github.event_name != 'pull_request'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: tiocam-latest
+          name: tiocam (Latest Build)
+          body: |
+            Build terbaru aplikasi kamera **tiocam**.
+            Ketuk file **tiocam.apk** di bawah untuk mengunduh langsung ke HP Android Anda (Android 8–17).
+          files: tiocam.apk
+          make_latest: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
