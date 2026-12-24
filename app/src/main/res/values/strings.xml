@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">TioLensCam</string>
+    <string name="mode_foto">FOTO</string>
+    <string name="mode_live">LIVE</string>
+    <string name="mode_portrait">PORTRAIT</string>
+    <string name="mode_sinematik">SINEMATIK</string>
+    <string name="mode_video">VIDEO</string>
+    <string name="permission_title">Akses Kamera &amp; Mikrofon</string>
+    <string name="permission_subtitle">TioLensCam membutuhkan izin kamera untuk pratinjau optik dan perekaman foto/video beresolusi tinggi, serta mikrofon untuk audio video.</string>
+    <string name="permission_grant">Aktifkan Kamera</string>
+    <string name="ae_af_locked">KUNCI AE/AF</string>
+    <string name="diagnostik_title">Info &amp; Diagnostik TioLensCam</string>
+</resources>

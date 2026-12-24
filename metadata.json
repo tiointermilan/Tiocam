@@ -1,0 +1,11 @@
+{
+  "name": "TioLensCam",
+  "description": "Kamera flagship pro dengan 5 mode (Foto, Live, Portrait, Sinematik, Video), Camera2 Manual, LUT 3D (.cube), Hybrid AI Matting, dan diagnostik adaptif Android 8-17.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
