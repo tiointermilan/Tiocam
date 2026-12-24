@@ -548,7 +548,7 @@ class CameraEngine(
             val cv = ContentValues().apply {
                 put(MediaStore.Images.Media.DISPLAY_NAME, "${baseFileName}.dng")
                 put(MediaStore.Images.Media.MIME_TYPE, "image/x-adobe-dng")
-                put(MediaStore.Images.Media.RELATIVE_PATH, "${Environment.DIRECTORY_DCIM}/TioLensCam")
+                put(MediaStore.Images.Media.RELATIVE_PATH, "${Environment.DIRECTORY_DCIM}/tiocam")
             }
             ImageCapture.OutputFileOptions.Builder(
                 context.contentResolver,
@@ -559,7 +559,7 @@ class CameraEngine(
             @Suppress("DEPRECATION")
             val dir = File(
                 Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DCIM),
-                "TioLensCam"
+                "tiocam"
             ).apply { mkdirs() }
             ImageCapture.OutputFileOptions.Builder(File(dir, "${baseFileName}.dng")).build()
         }
@@ -599,7 +599,7 @@ class CameraEngine(
             val cv = ContentValues().apply {
                 put(MediaStore.Video.Media.DISPLAY_NAME, fileName)
                 put(MediaStore.Video.Media.MIME_TYPE, "video/mp4")
-                put(MediaStore.Video.Media.RELATIVE_PATH, "${Environment.DIRECTORY_DCIM}/TioLensCam")
+                put(MediaStore.Video.Media.RELATIVE_PATH, "${Environment.DIRECTORY_DCIM}/tiocam")
             }
             val options = MediaStoreOutputOptions.Builder(
                 context.contentResolver,
@@ -610,7 +610,7 @@ class CameraEngine(
             @Suppress("DEPRECATION")
             val dir = File(
                 Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DCIM),
-                "TioLensCam"
+                "tiocam"
             ).apply { mkdirs() }
             val file = File(dir, fileName)
             val options = FileOutputOptions.Builder(file).build()

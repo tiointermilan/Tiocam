@@ -111,7 +111,9 @@ import com.example.ui.theme.ObsidianCard
 import com.example.ui.theme.ObsidianStroke
 import com.example.ui.theme.ObsidianSurface
 import com.example.ui.theme.ObsidianVoid
+import com.example.ui.theme.IceBlue
 import com.example.ui.theme.OpticalCyan
+import com.example.ui.theme.SapphireBlue
 import com.example.ui.theme.TextPrimary
 import com.example.ui.theme.TextSecondary
 import kotlinx.coroutines.Dispatchers
@@ -285,7 +287,7 @@ fun CameraScreen(
                             Text(
                                 text = "AE/AF",
                                 style = MaterialTheme.typography.labelSmall,
-                                color = LeicaAmber,
+                                color = OpticalCyan,
                                 fontWeight = FontWeight.Bold
                             )
                         }
@@ -313,7 +315,7 @@ fun CameraScreen(
                                 uiState.proSettings.evIndex * report.evStep
                             ),
                             style = MaterialTheme.typography.labelMedium,
-                            color = LeicaAmber
+                            color = OpticalCyan
                         )
                         Slider(
                             value = uiState.proSettings.evIndex.toFloat(),
@@ -770,7 +772,7 @@ private fun TopFlagshipBar(
         ) {
             Icon(
                 imageVector = Icons.Outlined.Info,
-                contentDescription = "Info & Diagnostik TioLensCam",
+                contentDescription = "Info & Diagnostik tiocam",
                 tint = OpticalCyan,
                 modifier = Modifier.size(21.dp)
             )
@@ -960,14 +962,14 @@ private fun GalleryThumbnailButton(
         if (thumb != null) {
             Image(
                 bitmap = thumb!!,
-                contentDescription = "Buka Galeri TioLensCam",
+                contentDescription = "Buka Galeri tiocam",
                 contentScale = ContentScale.Crop,
                 modifier = Modifier.fillMaxSize()
             )
         } else {
             Icon(
                 imageVector = Icons.Outlined.PhotoLibrary,
-                contentDescription = "Buka Galeri TioLensCam",
+                contentDescription = "Buka Galeri tiocam",
                 tint = TextPrimary,
                 modifier = Modifier.size(24.dp)
             )
@@ -1005,7 +1007,7 @@ private fun TelemetryPill(text: String, accent: Color) {
         Text(
             text = text,
             style = MaterialTheme.typography.labelSmall,
-            color = accent,
+            color = IceBlue,
             fontWeight = FontWeight.Bold
         )
     }

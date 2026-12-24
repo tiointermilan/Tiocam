@@ -38,8 +38,8 @@ object MediaRepository {
         context.contentResolver.query(
             videoUri,
             videoProjection,
-            "${MediaStore.Video.Media.RELATIVE_PATH} LIKE ?",
-            arrayOf("%DCIM/TioLensCam%"),
+            "${MediaStore.Video.Media.RELATIVE_PATH} LIKE ? OR ${MediaStore.Video.Media.RELATIVE_PATH} LIKE ?",
+            arrayOf("%DCIM/tiocam%", "%DCIM/TioLensCam%"),
             "${MediaStore.Video.Media.DATE_ADDED} DESC"
         )?.use { cursor ->
             val idCol = cursor.getColumnIndexOrThrow(MediaStore.Video.Media._ID)
@@ -80,8 +80,8 @@ object MediaRepository {
         context.contentResolver.query(
             imageUri,
             imageProjection,
-            "${MediaStore.Images.Media.RELATIVE_PATH} LIKE ?",
-            arrayOf("%DCIM/TioLensCam%"),
+            "${MediaStore.Images.Media.RELATIVE_PATH} LIKE ? OR ${MediaStore.Images.Media.RELATIVE_PATH} LIKE ?",
+            arrayOf("%DCIM/tiocam%", "%DCIM/TioLensCam%"),
             "${MediaStore.Images.Media.DATE_ADDED} DESC"
         )?.use { cursor ->
             val idCol = cursor.getColumnIndexOrThrow(MediaStore.Images.Media._ID)
@@ -115,12 +115,10 @@ object MediaRepository {
 
     @Suppress("DEPRECATION")
     private fun loadLegacyFiles(context: Context): List<CapturedMediaItem> {
-        val dir = File(
-            Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DCIM),
-            "TioLensCam"
-        )
-        if (!dir.exists()) return emptyList()
-        val files = dir.listFiles() ?: return emptyList()
+        val dcimRoot = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DCIM)
+        val dirs = listOf(File(dcimRoot, "tiocam"), File(dcimRoot, "TioLensCam")).filter { it.exists() }
+        if (dirs.isEmpty()) return emptyList()
+        val files = dirs.flatMap { it.listFiles()?.toList().orEmpty() }
         val motionMap = files
             .filter { it.name.startsWith("TioLive_") && it.extension.equals("mp4", true) }
             .associate {

@@ -22,6 +22,6 @@ dependencyResolutionManagement {
   }
 }
 
-rootProject.name = "TioLensCam"
+rootProject.name = "tiocam"
 
 include(":app")

@@ -198,14 +198,14 @@ private fun CameraPermissionScreen(
             ) {
                 Icon(
                     imageVector = Icons.Rounded.CameraAlt,
-                    contentDescription = "Ikon Kamera TioLensCam",
+                    contentDescription = "Ikon Kamera tiocam",
                     tint = OpticalCyan,
                     modifier = Modifier.size(34.dp)
                 )
             }
             Spacer(modifier = Modifier.height(18.dp))
             Text(
-                text = "TioLensCam Flagship",
+                text = "tiocam",
                 style = MaterialTheme.typography.headlineSmall,
                 color = TextPrimary,
                 textAlign = TextAlign.Center
@@ -221,18 +221,20 @@ private fun CameraPermissionScreen(
             Button(
                 onClick = onRequestPermissions,
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = OpticalCyan,
-                    contentColor = ObsidianVoid
+                    containerColor = ObsidianVoid,
+                    contentColor = TextPrimary
                 ),
                 shape = RoundedCornerShape(14.dp),
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(50.dp)
+                    .border(1.5.dp, OpticalCyan, RoundedCornerShape(14.dp))
                     .testTag("grant_camera_permission_button")
             ) {
                 Text(
                     text = "Aktifkan Kamera",
-                    style = MaterialTheme.typography.titleSmall
+                    style = MaterialTheme.typography.titleSmall,
+                    color = TextPrimary
                 )
             }
         }

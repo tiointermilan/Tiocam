@@ -100,7 +100,7 @@ fun DiagnosticsSheet(
             ) {
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "Info & Diagnostik TioLensCam",
+                        text = "Info & Diagnostik tiocam",
                         style = MaterialTheme.typography.headlineSmall,
                         color = TextPrimary
                     )
@@ -140,7 +140,7 @@ fun DiagnosticsSheet(
                     Text(
                         text = "Adaptasi OS & Peningkatan Kualitas",
                         style = MaterialTheme.typography.labelLarge,
-                        color = FocusEmerald
+                        color = OpticalCyan
                     )
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
@@ -159,7 +159,7 @@ fun DiagnosticsSheet(
             )
             DiagnosticRow(
                 label = "Lokasi Galeri & LUT",
-                value = "DCIM/TioLensCam · LUT: Documents/TioLensCam/LUTs"
+                value = "DCIM/tiocam · LUT: Documents/tiocam/LUTs"
             )
             DiagnosticRow(
                 label = "Foto, Live & Watermark",

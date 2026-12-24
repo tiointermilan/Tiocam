@@ -488,7 +488,7 @@ object PhotoPostProcessor {
         val centerY = out.height - barHeight * 0.5f
 
         val brandPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.WHITE
+            color = Color.parseColor("#93C5FD")
             textSize = barHeight * 0.34f
             typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD)
         }
@@ -498,20 +498,20 @@ object PhotoPostProcessor {
             typeface = Typeface.create(Typeface.MONOSPACE, Typeface.BOLD)
         }
         val specPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.parseColor("#CBD5E1")
+            color = Color.parseColor("#60A5FA")
             textSize = barHeight * 0.24f
             typeface = Typeface.create(Typeface.MONOSPACE, Typeface.NORMAL)
             textAlign = Paint.Align.RIGHT
         }
         val subPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.parseColor("#64748B")
+            color = Color.parseColor("#3B82F6")
             textSize = barHeight * 0.19f
             typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.NORMAL)
             textAlign = Paint.Align.RIGHT
         }
 
         val modelName = "${Build.MANUFACTURER.uppercase(Locale.US)} ${Build.MODEL}"
-        canvas.drawText("TioLensCam", padX, centerY - barHeight * 0.04f, brandPaint)
+        canvas.drawText("tiocam", padX, centerY - barHeight * 0.04f, brandPaint)
         canvas.drawText(
             "${meta.mode.label} · ${modelName.take(22)}",
             padX,
@@ -544,7 +544,7 @@ object PhotoPostProcessor {
             val values = ContentValues().apply {
                 put(MediaStore.Images.Media.DISPLAY_NAME, fileName)
                 put(MediaStore.Images.Media.MIME_TYPE, "image/jpeg")
-                put(MediaStore.Images.Media.RELATIVE_PATH, "${Environment.DIRECTORY_DCIM}/TioLensCam")
+                put(MediaStore.Images.Media.RELATIVE_PATH, "${Environment.DIRECTORY_DCIM}/tiocam")
                 put(MediaStore.Images.Media.IS_PENDING, 1)
             }
             val resolver = context.contentResolver
@@ -569,7 +569,7 @@ object PhotoPostProcessor {
             @Suppress("DEPRECATION")
             val dcimDir = File(
                 Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DCIM),
-                "TioLensCam"
+                "tiocam"
             )
             if (!dcimDir.exists()) dcimDir.mkdirs()
             val targetFile = File(dcimDir, fileName)
@@ -601,7 +601,7 @@ object PhotoPostProcessor {
     ) {
         exif.setAttribute(ExifInterface.TAG_MAKE, Build.MANUFACTURER)
         exif.setAttribute(ExifInterface.TAG_MODEL, Build.MODEL)
-        exif.setAttribute(ExifInterface.TAG_SOFTWARE, "TioLensCam Pro")
+        exif.setAttribute(ExifInterface.TAG_SOFTWARE, "tiocam Pro")
         exif.setAttribute(ExifInterface.TAG_PHOTOGRAPHIC_SENSITIVITY, iso.toString())
         exif.setAttribute(ExifInterface.TAG_EXPOSURE_TIME, (shutterNs / 1_000_000_000.0).toString())
         exif.setAttribute(ExifInterface.TAG_F_NUMBER, String.format(Locale.US, "%.2f", aperture))

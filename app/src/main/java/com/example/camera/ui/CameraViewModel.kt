@@ -538,7 +538,7 @@ class CameraViewModel(application: Application) : AndroidViewModel(application) 
                         stopRecordingTimer()
                         _uiState.update { it.copy(isRecording = false, recordingSeconds = 0) }
                         if (uri != null) {
-                            showBanner("Video disimpan ke DCIM/TioLensCam")
+                            showBanner("Video disimpan ke DCIM/tiocam")
                             refreshGallery()
                         } else {
                             showBanner("Perekaman video dibatalkan")
@@ -574,7 +574,7 @@ class CameraViewModel(application: Application) : AndroidViewModel(application) 
 
         val ts = SimpleDateFormat("yyyyMMdd_HHmmss_SSS", Locale.US).format(Date())
         val isLive = state.mode == CameraMode.LIVE
-        val baseName = if (isLive) "TioLive_$ts" else "TioLens_$ts"
+        val baseName = if (isLive) "TioLive_$ts" else "tiocam_$ts"
 
         if (isLive) {
             engine.startVideoRecording(
@@ -629,7 +629,7 @@ class CameraViewModel(application: Application) : AndroidViewModel(application) 
                         isLive -> "Live Photo disimpan (JPEG 100% + Clip)"
                         useRawDng -> "RAW (.dng) + JPEG 100% disimpan"
                         useMultiFrame -> "HDR+ ${burstFrames.size}-Frame disimpan"
-                        else -> "Foto disimpan ke DCIM/TioLensCam"
+                        else -> "Foto disimpan ke DCIM/tiocam"
                     }
                     showBanner(label)
                     refreshGallery()

@@ -6,15 +6,15 @@ import androidx.compose.runtime.Composable
 
 private val TioLensDarkScheme = darkColorScheme(
     primary = OpticalCyan,
-    onPrimary = ObsidianVoid,
+    onPrimary = IceBlue,
     primaryContainer = ObsidianCard,
     onPrimaryContainer = TextPrimary,
-    secondary = LeicaAmber,
-    onSecondary = ObsidianVoid,
+    secondary = SapphireBlue,
+    onSecondary = IceBlue,
     secondaryContainer = ObsidianElevated,
     onSecondaryContainer = TextPrimary,
-    tertiary = FocusEmerald,
-    onTertiary = ObsidianVoid,
+    tertiary = OpticalCyanSoft,
+    onTertiary = IceBlue,
     background = ObsidianVoid,
     onBackground = TextPrimary,
     surface = ObsidianSurface,
@@ -23,7 +23,7 @@ private val TioLensDarkScheme = darkColorScheme(
     onSurfaceVariant = TextSecondary,
     outline = ObsidianStroke,
     error = CinemaRed,
-    onError = TextPrimary
+    onError = IceBlue
 )
 
 @Composable

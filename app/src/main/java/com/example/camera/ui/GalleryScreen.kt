@@ -123,13 +123,13 @@ fun GalleryScreen(
                 Spacer(modifier = Modifier.width(6.dp))
                 Column {
                     Text(
-                        text = selectedItem?.displayName ?: "Galeri TioLensCam",
+                        text = selectedItem?.displayName ?: "Galeri tiocam",
                         style = MaterialTheme.typography.titleMedium,
                         color = TextPrimary,
                         maxLines = 1
                     )
                     Text(
-                        text = "DCIM/TioLensCam · ${items.size} media",
+                        text = "DCIM/tiocam · ${items.size} media",
                         style = MaterialTheme.typography.labelMedium,
                         color = OpticalCyan
                     )
@@ -168,7 +168,7 @@ fun GalleryScreen(
                     )
                     Spacer(modifier = Modifier.height(6.dp))
                     Text(
-                        text = "Semua hasil tangkapan JPEG 100%, Live Photo, dan Video tersimpan otomatis di DCIM/TioLensCam.",
+                        text = "Semua hasil tangkapan JPEG 100%, Live Photo, dan Video tersimpan otomatis di DCIM/tiocam.",
                         style = MaterialTheme.typography.bodySmall,
                         color = TextSecondary
                     )
@@ -431,7 +431,7 @@ private fun MediaDetailViewer(
 }
 
 private fun readExifSummary(context: android.content.Context, item: CapturedMediaItem): String {
-    if (item.isVideo) return "Video MP4 · DCIM/TioLensCam"
+    if (item.isVideo) return "Video MP4 · DCIM/tiocam"
     return try {
         context.contentResolver.openInputStream(item.uri)?.use { stream ->
             val exif = ExifInterface(stream)
@@ -447,7 +447,7 @@ private fun readExifSummary(context: android.content.Context, item: CapturedMedi
                 fNum?.let { "f/$it" },
                 expText,
                 iso?.let { "ISO$it" }
-            ).ifEmpty { listOf("JPEG 100% · TioLensCam") }.joinToString("  ·  ")
+            ).ifEmpty { listOf("JPEG 100% · tiocam") }.joinToString("  ·  ")
         } ?: "JPEG 100%"
     } catch (_: Exception) {
         "JPEG 100%"

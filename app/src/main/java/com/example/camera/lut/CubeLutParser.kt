@@ -97,7 +97,7 @@ object CubeLutParser {
         val internalFile = File(internalDir, "$safeName.cube")
         internalFile.writeBytes(bytes)
 
-        // Export copy to Documents/TioLensCam/LUTs
+        // Export copy to Documents/tiocam/LUTs
         exportToDocumentsLuts(context, "$safeName.cube", bytes)
         return preset.copy(fileUriString = internalFile.absolutePath, isBuiltIn = false)
     }
@@ -108,7 +108,7 @@ object CubeLutParser {
                 val values = ContentValues().apply {
                     put(MediaStore.MediaColumns.DISPLAY_NAME, fileName)
                     put(MediaStore.MediaColumns.MIME_TYPE, "application/octet-stream")
-                    put(MediaStore.MediaColumns.RELATIVE_PATH, "${Environment.DIRECTORY_DOCUMENTS}/TioLensCam/LUTs")
+                    put(MediaStore.MediaColumns.RELATIVE_PATH, "${Environment.DIRECTORY_DOCUMENTS}/tiocam/LUTs")
                 }
                 val resolver = context.contentResolver
                 val outUri = resolver.insert(MediaStore.Files.getContentUri("external"), values)
@@ -119,7 +119,7 @@ object CubeLutParser {
                 @Suppress("DEPRECATION")
                 val docsDir = File(
                     Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOCUMENTS),
-                    "TioLensCam/LUTs"
+                    "tiocam/LUTs"
                 )
                 docsDir.mkdirs()
                 File(docsDir, fileName).writeBytes(bytes)

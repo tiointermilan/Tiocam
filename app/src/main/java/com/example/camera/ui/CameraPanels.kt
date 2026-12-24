@@ -58,6 +58,7 @@ import com.example.ui.theme.ObsidianSurface
 import com.example.ui.theme.OpticalCyan
 import com.example.ui.theme.TextPrimary
 import com.example.ui.theme.TextSecondary
+import com.example.ui.theme.TextTertiary
 import java.util.Locale
 import kotlin.math.ln
 import kotlin.math.pow
@@ -268,7 +269,7 @@ private fun ProManualPanel(
                 Text(
                     text = "Mode Pro (Camera2 Manual)",
                     style = MaterialTheme.typography.titleSmall,
-                    color = LeicaAmber
+                    color = OpticalCyan
                 )
                 Text(
                     text = "ISO ${if (pro.isoAuto) "AUTO" else pro.iso} · ${if (pro.shutterAuto) "AUTO" else PhotoPostProcessor.formatShutter(pro.shutterNs)} · ${if (pro.wbAuto) "AWB" else "${pro.wbKelvin}K"}",
@@ -483,7 +484,7 @@ private fun PortraitOpticPanel(
             Text(
                 text = "Bloom ${(portrait.bloomIntensity * 100).roundToInt()}%",
                 style = MaterialTheme.typography.labelMedium,
-                color = LeicaAmber,
+                color = OpticalCyan,
                 modifier = Modifier.width(104.dp)
             )
             Slider(
@@ -738,7 +739,7 @@ private fun PipelineAndAiPanel(
                     "AI Management · $batteryPercent% ($tempLabel)"
                 },
                 style = MaterialTheme.typography.labelMedium,
-                color = if (isThermalGuard) LeicaAmber else TextSecondary
+                color = if (isThermalGuard) OpticalCyan else TextSecondary
             )
             SelectableChip(
                 text = if (autoUnder20) "Auto <20%: Aktif" else "Auto <20%: Mati",
@@ -787,8 +788,8 @@ fun SelectableChip(
         else -> ObsidianStroke
     }
     val textColor = when {
-        !enabled -> TextSecondary.copy(alpha = 0.5f)
-        selected -> accentColor
+        !enabled -> TextTertiary.copy(alpha = 0.6f)
+        selected -> OpticalCyan
         else -> TextPrimary
     }
 
